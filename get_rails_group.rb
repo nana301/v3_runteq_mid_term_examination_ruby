@@ -31,5 +31,22 @@ curriculum_data = [
   ["Admin課題", 4]
 ]
 
-# 動作確認サンプル
-puts curriculum_data
+def group_curriculum_by_hour(data)
+  tasks = data.map { |content, hour| {hour: hour, content: content} }
+
+  grouped = tasks.group_by { |t| t[:hour] }
+
+  result = grouped.map do |hour, group_tasks|
+    {
+      hour: hour,
+      count: group_tasks.size,
+      contents: group_tasks.map { |t| t[:content] }
+    }
+  end
+
+  result.sort_by { |g| -g[:hour] }
+end
+
+grouped_result = group_curriculum_by_hour(curriculum_data)
+
+puts grouped_result
